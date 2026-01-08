@@ -1,367 +1,326 @@
-# Greenfield Supermarket - Backend API
+# 🌿 Greenfield - Expo + Express on Vercel
 
-Complete PHP REST API for the Greenfield mobile application.
-
-## 🚀 Quick Start
-
-### 1. Setup Database
-
-```bash
-# Create database
-mysql -u root -p -e "CREATE DATABASE greenfield_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
-
-# Import schema (creates all tables)
-mysql -u root -p greenfield_db < schema.sql
-
-# Import seed data (sample data for testing)
-mysql -u root -p greenfield_db < seed.sql
-```
-
-### 2. Configure Database Connection
-
-Edit `admin/includes/db_settings.php` with your credentials:
-```php
-$host = 'localhost';
-$db = 'greenfield_db';
-$user = 'root';
-$pass = 'your_password';
-```
-
-### 3. Start Server
-
-```bash
-cd backend
-php -S localhost:8000
-```
-
-### 4. Test API
-
-```bash
-# Test login
-curl -X POST http://localhost:8000/login.php \
-  -d "email=test@gmail.com&password=test123"
-
-# Test products
-curl http://localhost:8000/api/products.php
-```
-
----
-
-## 📋 What's New
-
-### ✅ NEW Endpoints Created
-
-All these endpoints are now fully functional:
-
-**Account Management:**
-- ✅ `POST /api/change-password.php` - Change password while logged in
-- ✅ `POST /api/delete-account.php` - Delete user account
-
-**Notifications (Complete System):**
-- ✅ `GET /api/notifications.php` - Get notifications with pagination
-- ✅ `POST /api/mark-notification-read.php` - Mark single as read
-- ✅ `POST /api/mark-all-notifications-read.php` - Mark all as read
-- ✅ `POST /api/delete-notification.php` - Delete notification
-- ✅ `GET /api/notification-settings.php` - Get preferences
-- ✅ `POST /api/update-notification-settings.php` - Update preferences
-
-**Locations:**
-- ✅ `GET /api/locations.php` - Get all phases with sectors
-- ✅ `POST /api/validate-delivery.php` - Check delivery availability
-
-### ✅ UPDATED Endpoints
-
-**Enhanced existing endpoints:**
-- ✅ `GET /api/notifications.php` - Now fully functional (was stub)
-- ✅ `GET /api/bundles.php` - Added `?featured=true` support
-- ✅ All endpoints use prepared statements (SQL injection fixed)
-
----
+A full-stack TypeScript project with:
+- **React Native mobile/web app** (Expo) in `/app`
+- **Express REST API** (deployed on Vercel) in `/api`
+- **PostgreSQL database** connection example
 
 ## 📁 Project Structure
 
 ```
-backend/
-├── api/                        # Main API endpoints
-│   ├── login.php              # ✅ Auth
-│   ├── register.php           # ✅ Auth
-│   ├── logout.php             # ✅ Auth
-│   ├── forgot-password.php    # ✅ Auth
-│   ├── reset-password.php     # ✅ Auth
-│   ├── profile.php            # ✅ User profile
-│   ├── update-profile.php     # ✅ Update profile
-│   ├── change-password.php    # ✅ NEW - Change password
-│   ├── delete-account.php     # ✅ NEW - Delete account
-│   ├── dashboard.php          # ✅ User dashboard
-│   ├── notifications.php      # ✅ UPDATED - Full implementation
-│   ├── mark-notification-read.php           # ✅ NEW
-│   ├── mark-all-notifications-read.php      # ✅ NEW
-│   ├── delete-notification.php              # ✅ NEW
-│   ├── notification-settings.php            # ✅ NEW
-│   ├── update-notification-settings.php     # ✅ NEW
-│   ├── products.php           # ✅ Product listing
-│   ├── product.php            # ✅ Product details
-│   ├── categories.php         # ✅ Category listing
-│   ├── category.php           # ✅ Category details
-│   ├── bundles.php            # ✅ UPDATED - Featured support
-│   ├── bundle.php             # ✅ Bundle details
-│   ├── locations.php          # ✅ NEW - Phases & sectors
-│   ├── update-delivery.php    # ✅ Update address
-│   └── validate-delivery.php  # ✅ NEW - Validate location
-│
-├── cart-contents.php          # ✅ Cart
-├── add-to-cart.php           # ✅ Cart
-├── update-cart.php           # ✅ Cart
-├── remove-from-cart.php      # ✅ Cart
-├── clear-cart.php            # ✅ Cart
-├── add-bundle-to-cart.php    # ✅ Cart
-├── search-product.php        # ✅ Search
-├── get_sectors.php           # ✅ Locations
-│
-├── helpers/                   # Helper functions
-│   ├── auth.php              # Authentication helpers
-│   ├── response.php          # JSON response helpers
-│   └── database.php          # Database helpers (prepared statements)
-│
-├── schema.sql                # ✅ Database schema
-├── seed.sql                  # ✅ Sample data
-├── API_DOCUMENTATION.md      # ✅ Detailed API docs
-└── README.md                 # This file
+greenfield/
+├── app/                    # Expo React Native application
+│   ├── App.tsx            # Main app component
+│   ├── package.json       # App dependencies
+│   ├── tsconfig.json      # TypeScript config
+│   └── app.json           # Expo configuration
+├── api/                    # Express API backend
+│   ├── index.ts           # Express server entry point
+│   ├── hello.ts           # Example API endpoints
+│   ├── db.ts              # PostgreSQL connection
+│   ├── package.json       # API dependencies
+│   └── tsconfig.json      # TypeScript config
+├── package.json            # Root workspace scripts
+├── vercel.json            # Vercel deployment config
+└── README.md              # This file
 ```
 
----
+## 🚀 Quick Start
 
-## 🗄️ Database Schema
+### Prerequisites
 
-### Main Tables
+- Node.js 20+ and npm
+- PostgreSQL database (local or hosted)
+- Expo CLI (optional, installed automatically)
+- Vercel CLI (for deployment): `npm i -g vercel`
 
-**Users & Auth:**
-- `users` - User accounts
-- `password_resets` - Password reset tokens
+### Installation
 
-**Notifications:**
-- `notifications` - User notifications
-- `notification_settings` - Notification preferences
+1. **Clone and install dependencies:**
+   ```bash
+   npm run install:all
+   ```
 
-**Products:**
-- `dow` - Products (main table)
-- `categories` - Product categories
-- `brands` - Product brands
-- `bundles` - Product bundles
-- `bundle_items` - Bundle composition
+   Or manually:
+   ```bash
+   npm install
+   cd app && npm install
+   cd ../api && npm install
+   ```
 
-**Orders:**
-- `orders` - Customer orders
-- `order_items` - Order line items
+2. **Configure environment variables:**
 
-**Locations:**
-- `locations` - Delivery phases and sectors
+   **API** (`/api/.env`):
+   ```bash
+   cd api
+   cp .env.example .env
+   # Edit .env with your database credentials
+   ```
 
----
+   **App** (`/app/.env`):
+   ```bash
+   cd app
+   cp .env.example .env
+   # Update API_URL if needed
+   ```
 
-## 🔐 Authentication
+3. **Start development servers:**
 
-Session-based authentication:
-1. User logs in → Session created with `user_id`
-2. Protected endpoints check `$_SESSION['user_id']`
-3. Logout → Session destroyed
+   **Option 1 - Both servers together:**
+   ```bash
+   npm run dev
+   ```
 
-### Protected Endpoints
+   **Option 2 - Separate terminals:**
+   ```bash
+   # Terminal 1 - API Server
+   npm run dev:api
 
-Endpoints marked 🔒 require authentication:
-- All `/api/profile*` endpoints
-- All `/api/notification*` endpoints
-- `/api/update-delivery.php`
-- `/api/dashboard.php`
-- `/api/change-password.php`
-- `/api/delete-account.php`
+   # Terminal 2 - Expo App
+   npm run dev:app
+   ```
 
----
+4. **Open the app:**
+   - Press `i` for iOS simulator
+   - Press `a` for Android emulator
+   - Press `w` for web browser
+   - Scan QR code with Expo Go app on physical device
 
-## 📡 API Response Format
+## 🔌 API Endpoints
 
-### Success Response
-```json
-{
-  "success": true,
-  "message": "Operation successful",
-  "data": {
-    // Response data
-  }
-}
-```
+Base URL: `http://localhost:5000/api` (development)
 
-### Error Response
-```json
-{
-  "success": false,
-  "error": "Error message",
-  "message": "Detailed description"
-}
-```
+| Method | Endpoint              | Description                |
+|--------|----------------------|----------------------------|
+| GET    | `/api`               | Health check               |
+| GET    | `/api/hello`         | Simple hello world         |
+| GET    | `/api/hello/:name`   | Personalized greeting      |
+| POST   | `/api/hello`         | Echo posted message        |
+| GET    | `/api/hello/db/test` | Test database connection   |
 
----
+### Example API Requests
 
-## 🧪 Testing
-
-### Test User
-After running `seed.sql`, you can log in with:
-```
-Email: test@gmail.com
-Password: test123
-```
-
-### cURL Examples
-
-**Login:**
 ```bash
-curl -X POST http://localhost:8000/login.php \
-  -d "email=test@gmail.com&password=test123" \
-  -c cookies.txt
+# Health check
+curl http://localhost:5000/api
+
+# Hello endpoint
+curl http://localhost:5000/api/hello
+
+# Personalized greeting
+curl http://localhost:5000/api/hello/John
+
+# POST request
+curl -X POST http://localhost:5000/api/hello \
+  -H "Content-Type: application/json" \
+  -d '{"message":"Hello from curl"}'
+
+# Database test
+curl http://localhost:5000/api/hello/db/test
 ```
 
-**Get Notifications:**
+## 🗄️ Database Setup
+
+### Local PostgreSQL
+
+1. **Install PostgreSQL** (if not installed):
+   ```bash
+   # macOS
+   brew install postgresql
+   brew services start postgresql
+
+   # Ubuntu/Debian
+   sudo apt-get install postgresql
+   sudo service postgresql start
+   ```
+
+2. **Create database:**
+   ```bash
+   createdb greenfield
+   ```
+
+3. **Update `/api/.env`:**
+   ```env
+   POSTGRES_USER=postgres
+   POSTGRES_PASSWORD=your_password
+   POSTGRES_HOST=localhost
+   POSTGRES_PORT=5432
+   POSTGRES_DATABASE=greenfield
+   ```
+
+### Hosted PostgreSQL (Vercel/Neon/Supabase)
+
+For production, use a hosted PostgreSQL service:
+
+- **Vercel Postgres**: https://vercel.com/docs/storage/vercel-postgres
+- **Neon**: https://neon.tech
+- **Supabase**: https://supabase.com
+
+Add connection string to Vercel environment variables:
+```env
+DATABASE_URL=postgresql://user:password@host:5432/database
+```
+
+## 🚢 Deployment
+
+### Deploy API to Vercel
+
+1. **Install Vercel CLI:**
+   ```bash
+   npm i -g vercel
+   ```
+
+2. **Login to Vercel:**
+   ```bash
+   vercel login
+   ```
+
+3. **Deploy:**
+   ```bash
+   npm run deploy
+   ```
+
+4. **Set environment variables in Vercel:**
+   - Go to your project settings on Vercel
+   - Add environment variables (POSTGRES_USER, POSTGRES_PASSWORD, etc.)
+   - Or use `vercel env add`
+
+5. **Update app API URL:**
+   Update `/app/App.tsx` line 16-24 to use your Vercel URL:
+   ```typescript
+   const API_URL = 'https://your-project.vercel.app/api';
+   ```
+
+### Deploy App
+
+**Web**: Vercel will automatically build and deploy the web version if configured.
+
+**Mobile**: Use EAS (Expo Application Services):
 ```bash
-curl http://localhost:8000/api/notifications.php?count_only=true \
-  -b cookies.txt
+cd app
+npx eas build --platform ios
+npx eas build --platform android
 ```
 
-**Add to Cart:**
+## 📱 Platform-Specific API URLs
+
+Update in `/app/App.tsx`:
+
+```typescript
+// iOS Simulator
+http://localhost:5000/api
+
+// Android Emulator
+http://10.0.2.2:5000/api
+
+// Physical Device (use your computer's IP)
+http://192.168.1.100:5000/api
+
+// Production
+https://your-project.vercel.app/api
+```
+
+## 🛠️ Development
+
+### Available Scripts
+
+**Root:**
+- `npm run dev` - Start both API and app
+- `npm run dev:api` - Start API only
+- `npm run dev:app` - Start Expo app only
+- `npm run install:all` - Install all dependencies
+- `npm run deploy` - Deploy to Vercel
+
+**API (`/api`):**
+- `npm run dev` - Development server with hot reload
+- `npm run build` - Build TypeScript to JavaScript
+- `npm start` - Run production build
+- `npm run type-check` - Check TypeScript types
+
+**App (`/app`):**
+- `npm start` - Start Expo development server
+- `npm run android` - Open on Android
+- `npm run ios` - Open on iOS
+- `npm run web` - Open in web browser
+- `npm run type-check` - Check TypeScript types
+
+## 📝 Adding New API Endpoints
+
+1. **Create route file** in `/api`:
+   ```typescript
+   // api/users.ts
+   import { Router } from 'express';
+
+   const router = Router();
+
+   router.get('/', (req, res) => {
+     res.json({ users: [] });
+   });
+
+   export default router;
+   ```
+
+2. **Register in** `/api/index.ts`:
+   ```typescript
+   import usersRouter from './users';
+   app.use('/api/users', usersRouter);
+   ```
+
+## 🧪 Testing API Locally
+
+Use the built-in test buttons in the Expo app or use curl/Postman:
+
 ```bash
-curl -X POST http://localhost:8000/add-to-cart.php \
-  -d "product_id=1&quantity=2" \
-  -b cookies.txt
+# Test API health
+curl http://localhost:5000/api
+
+# Test hello endpoint
+curl http://localhost:5000/api/hello
+
+# Test database
+curl http://localhost:5000/api/hello/db/test
 ```
 
----
+## 🐛 Troubleshooting
 
-## 🛠️ Frontend Integration
+### API not connecting from app
 
-### Base URL Configuration
+1. Make sure API server is running on port 5000
+2. Check firewall settings
+3. Verify API_URL in App.tsx matches your platform:
+   - iOS: `http://localhost:5000/api`
+   - Android: `http://10.0.2.2:5000/api`
+   - Physical device: Use computer's local IP
 
-In your frontend `api/axiosConfig.js`:
+### Database connection fails
 
-```javascript
-const API_BASE_URL = Platform.select({
-  ios: 'http://127.0.0.1:8000',
-  android: 'http://10.0.2.2:8000',
-  default: 'http://192.168.1.100:8000', // Your computer's IP for physical devices
-});
-```
+1. Verify PostgreSQL is running: `pg_isready`
+2. Check credentials in `/api/.env`
+3. Test connection: `psql -U postgres -d greenfield`
 
-### Request Format
+### Vercel deployment fails
 
-All POST requests use `application/x-www-form-urlencoded`:
+1. Check build logs in Vercel dashboard
+2. Verify all environment variables are set
+3. Make sure `vercel.json` is properly configured
+4. Check Node.js version matches (20+)
 
-```javascript
-const formData = new URLSearchParams();
-formData.append('email', 'user@example.com');
-formData.append('password', 'password');
+## 📚 Tech Stack
 
-await axios.post('/login.php', formData.toString(), {
-  headers: {
-    'Content-Type': 'application/x-www-form-urlencoded',
-  },
-});
-```
-
----
-
-## 🔧 Troubleshooting
-
-### Database Connection Issues
-```bash
-# Check if MySQL is running
-mysql -u root -p -e "SELECT 1;"
-
-# Verify database exists
-mysql -u root -p -e "SHOW DATABASES LIKE 'greenfield_db';"
-
-# Check tables
-mysql -u root -p greenfield_db -e "SHOW TABLES;"
-```
-
-### API Not Working
-```bash
-# Check PHP errors
-tail -f /var/log/php_errors.log
-
-# Test database connection
-php -r "require 'admin/includes/db_settings.php'; echo \$con ? 'Connected' : 'Failed';"
-```
-
-### Session Issues
-- Ensure `session_start()` is called at the top of protected endpoints
-- Check PHP session configuration: `php -i | grep session`
-- Clear browser cookies and try again
-
----
-
-## 📖 Documentation
-
-- **API_DOCUMENTATION.md** - Complete API reference with all endpoints
-- **schema.sql** - Database structure and table definitions
-- **seed.sql** - Sample data for development
-
----
-
-## ✅ Checklist - What's Working
-
-- ✅ User registration and login
-- ✅ Session-based authentication
-- ✅ Password reset flow
-- ✅ User profile management
-- ✅ Product listing and search
-- ✅ Category browsing
-- ✅ Bundle management with featured support
-- ✅ Shopping cart (session-based)
-- ✅ Complete notification system
-- ✅ Notification preferences
-- ✅ Location/address management
-- ✅ Delivery validation
-- ✅ Account deletion
-- ✅ Password change
-- ✅ SQL injection protection (prepared statements)
-
----
-
-## 🚧 Recommended Improvements
-
-### Security
-- [ ] Add CSRF token validation
-- [ ] Implement rate limiting
-- [ ] Add API request logging
-- [ ] Enable HTTPS in production
-
-### Features
-- [ ] Email sending for password reset
-- [ ] Push notification service
-- [ ] Order tracking system
-- [ ] Payment gateway integration
-
-### Performance
-- [ ] Add database indexes
-- [ ] Implement caching (Redis/Memcached)
-- [ ] Optimize product queries
-- [ ] Add pagination to all list endpoints
-
----
-
-## 📞 Support
-
-For issues or questions:
-1. Check `API_DOCUMENTATION.md` for endpoint details
-2. Review error logs: `tail -f /var/log/apache2/error.log`
-3. Verify database schema matches `schema.sql`
-4. Test with cURL before testing with app
-
----
+- **Frontend**: React Native 0.76, Expo SDK 52, TypeScript 5.7
+- **Backend**: Express 4.21, Node.js 20+, TypeScript 5.7
+- **Database**: PostgreSQL 14+
+- **Deployment**: Vercel (API), Expo (Mobile)
+- **Tools**: Axios, pg (node-postgres), tsx/ts-node
 
 ## 📄 License
 
-Internal use only - Greenfield Supermarket
+MIT
+
+## 🤝 Contributing
+
+Feel free to submit issues and pull requests!
 
 ---
 
-**Last Updated:** 2025-01-18
-**Version:** 2.0 - Complete API Implementation
+Built with ❤️ using Expo and Express
